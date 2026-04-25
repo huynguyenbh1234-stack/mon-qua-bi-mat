@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Gửi con bạn thân!</title>
+    <style>
+        body { background: #000; color: #0f0; text-align: center; font-family: 'Courier New', sans-serif; padding-top: 100px; overflow: hidden; }
+        h1 { font-size: 50px; text-shadow: 0 0 10px #0f0; }
+        .btn-group { position: relative; height: 300px; }
+        button { padding: 15px 30px; font-size: 20px; font-weight: bold; cursor: pointer; border-radius: 10px; border: 2px solid #0f0; position: absolute; }
+        #yes { background: #0f0; color: #000; left: 40%; }
+        #no { background: #f00; color: #fff; left: 55%; transition: 0.1s; }
+    </style>
+</head>
+<body>
+
+    <h1>Hệ thống phát hiện mày đang NỢ TIỀN tao đúng không? 💸</h1>
+
+    <div class="btn-group">
+        <button id="yes" onclick="win()">ĐÚNG, ĐỂ TAO TRẢ</button>
+        <button id="no" onmouseover="move()">SAI RỒI</button>
+    </div>
+
+    <script>
+        function move() {
+            const x = Math.random() * (window.innerWidth - 100);
+            const y = Math.random() * (window.innerHeight - 100);
+            const btnNo = document.getElementById('no');
+            btnNo.style.position = 'fixed';
+            btnNo.style.left = x + 'px';
+            btnNo.style.top = y + 'px';
+        }
+        function win() {
+            alert('Tốt! Nhớ lời đấy nhé, không trả làm chó! 🐶');
+            window.location.href = "https://facebook.com"; // Mở tin nhắn để nó trả tiền thật
+        }
+    </script>
+</body>
+</html>
+<!-- Thêm đoạn này vào ngay dưới thẻ <body> -->
+<audio id="sound-troll" src="https://myinstants.com"></audio>
+<audio id="sound-laugh" src="https://myinstants.com"></audio>
+
+<script>
+    const trollSound = document.getElementById('sound-troll');
+    const laughSound = document.getElementById('sound-laugh');
+
+    function move() {
+        // Mỗi lần nút "Sai rồi" chạy, nhạc troll sẽ phát
+        trollSound.play();
+        
+        const x = Math.random() * (window.innerWidth - 100);
+        const y = Math.random() * (window.innerHeight - 100);
+        const btnNo = document.getElementById('no');
+        btnNo.style.position = 'fixed';
+        btnNo.style.left = x + 'px';
+        btnNo.style.top = y + 'px';
+    }
+
+    function win() {
+        // Khi bấm "Đúng", phát tiếng cười đại ác ma
+        laughSound.play();
+        setTimeout(() => {
+            alert('Tốt! Nhớ lời đấy nhé, không trả làm chó! 🐶');
+            window.location.href = "https://facebook.com";
+        }, 500);
+    }
+</script>
